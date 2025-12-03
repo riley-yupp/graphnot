@@ -1,23 +1,26 @@
-// Set up redirect rule when extension is installed or updated
+// Set up redirect rules when extension is installed or updated
 chrome.runtime.onInstalled.addListener(() => {
-  // Define the redirect rule
-  const redirectRule = {
-    id: 1,
-    priority: 1,
-    action: {
-      type: "redirect",
-      redirect: { url: "https://github.com" }
+  const rules = [
+    {
+      id: 1,
+      priority: 2,
+      action: {
+        type: "redirect",
+        redirect: {
+          regexSubstitution: "https://github.com/\\1/\\2/pull/\\3"
+        }
+      },
+      condition: {
+        regexFilter: "^https?://app\\.graphite\\.com/github/pr/([^/]+)/([^/]+)/(\\d+).*",
+        resourceTypes: ["main_frame"]
+      }
     },
-    condition: {
-      urlFilter: "*://app.graphite.com/*",
-      resourceTypes: ["main_frame"]
-    }
-  };
+  ];
 
-  // Add the redirect rule
+  // Add the redirect rules
   chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: [1], // Remove any existing rule with this ID
-    addRules: [redirectRule]
+    removeRuleIds: [1, 2], // Remove any existing rules with these IDs
+    addRules: rules
   });
 });
 
