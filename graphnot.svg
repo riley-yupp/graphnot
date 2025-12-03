@@ -1,0 +1,11 @@
+<svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" class="Icon_icon__yrECt" aria-hidden="true">
+  <!-- Original paths -->
+  <path d="m20.704 7.123-9.27-2.484-6.788 6.793 2.482 9.276 9.27 2.484 6.788-6.793-2.482-9.276Z"/>
+  <path d="M17.644 0 3.73 3.729 0 17.644l10.187 10.187 13.915-3.729 3.73-13.915L17.643 0Zm2.27 24.312H7.917L1.92 13.915 7.917 3.518h11.997l5.998 10.397-5.998 10.397Z"/>
+
+  <!-- Big red X -->
+  <g stroke="red" stroke-width="3" stroke-linecap="round">
+    <line x1="3" y1="3" x2="25" y2="25"/>
+    <line x1="25" y1="3" x2="3" y2="25"/>
+  </g>
+</svg>

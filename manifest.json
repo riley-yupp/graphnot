@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "GraphNot",
+  "version": "0.0.1",
+  "description": "Graphite is annoying, GraphNot ensures you'll never see it again.",
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "graphnot.svg"
+  },
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["*://app.graphite.com/*"],
+  "declarative_net_request": {
+    "rule_resources": []
+  }
+}
